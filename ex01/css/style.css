@@ -1,0 +1,64 @@
+:root {
+  --poem-bg: #FFFDE7;
+  --poem-border: #9E9E9E;
+  --poem-width: 640px;
+  --title-bg: #FFD9E6;
+  --title-color: #D40000;
+  --stanza-blue: #0033CC;
+  --stanza-red: #D40000;
+  --line-height: 1.7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.khung-tho {
+  width: var(--poem-width);
+  max-width: 100%;
+  padding: 24px;
+  background-color: var(--poem-bg);
+  border: 1px solid var(--poem-border);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 20px;
+  padding: 6px 0;
+  font-size: 26px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--title-color);
+  background-color: var(--title-bg);
+}
+
+p {
+  margin: 0;
+  font-style: italic;
+  line-height: var(--line-height);
+}
+
+.kho-xanh {
+  color: var(--stanza-blue);
+}
+
+.kho-do {
+  color: var(--stanza-red);
+}
+
+hr {
+  width: 55%;
+  margin: 18px auto;
+  border: 0;
+  border-top: 1px solid var(--stanza-blue);
+}
