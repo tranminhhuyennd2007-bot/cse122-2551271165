@@ -1,0 +1,73 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Times New Roman", Times, serif;
+}
+
+article {
+  width: 100%;
+  max-width: 900px;
+  padding: 24px 32px;
+  background: #FFFFFF;
+}
+
+h1 {
+  margin: 0 0 22px;
+  color: #C2185B;
+  font-size: 26px;
+  text-align: center;
+}
+
+.bocuc-2-cot {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+}
+
+.bocuc-2-cot img {
+  width: 100%;
+  display: block;
+}
+
+.nhanmuc {
+  display: inline-block;
+  margin: 18px 0 4px;
+  padding: 4px 10px;
+  background: #FFC0CB;
+  color: #000000;
+  font-size: 16px;
+}
+
+.cot-phai section:first-child .nhanmuc {
+  margin-top: 0;
+}
+
+.dsvuong,
+.dstron {
+  margin: 0 0 10px;
+  padding-left: 24px;
+  line-height: 1.9;
+}
+
+.dsvuong {
+  list-style-type: square;
+}
+
+.dstron {
+  list-style-type: circle;
+}
+
+.banquyen {
+  margin: 18px 0 0;
+  color: #0000EE;
+  text-decoration: underline;
+  text-align: center;
+}
