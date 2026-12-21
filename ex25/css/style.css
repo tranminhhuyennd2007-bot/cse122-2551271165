@@ -1,0 +1,6 @@
+/* Bài 25 — Trang du lịch với Navbar & Grid (Bootstrap 6) */
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
