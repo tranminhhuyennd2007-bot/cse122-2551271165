@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Trần Minh Huyền - 2551271165">
+  <meta name="description" content="Ứng dụng in lịch tờ theo Ngày – Tháng – Năm: hiển thị thứ trong tuần và lời chào theo buổi bằng JavaScript.">
+  <title>Ứng dụng In lịch tờ theo Ngày – Tháng – Năm</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="khung-bai">
+    <section class="to-lich" id="ket-qua" aria-live="polite" aria-label="Tờ lịch">
+      <div class="nam" id="o-nam">2026</div>
+      <div class="thang" id="o-thang">Tháng 12</div>
+      <div class="ngay" id="o-ngay">24</div>
+      <div class="thu" id="o-thu">Thứ hai</div>
+    </section>
+
+    <p class="chao" id="loi-chao">Chào buổi sáng!</p>
+
+    <form id="form-lich" class="form-lich" novalidate>
+      <label class="truong" for="nhap-ngay">
+        <span>Ngày</span>
+        <input type="number" id="nhap-ngay" name="ngay" min="1" max="31" value="24" inputmode="numeric" required>
+      </label>
+      <label class="truong" for="nhap-thang">
+        <span>Tháng</span>
+        <input type="number" id="nhap-thang" name="thang" min="1" max="12" value="12" inputmode="numeric" required>
+      </label>
+      <label class="truong" for="nhap-nam">
+        <span>Năm</span>
+        <input type="number" id="nhap-nam" name="nam" min="1900" max="2100" value="2026" inputmode="numeric" required>
+      </label>
+      <button type="submit" class="nut-in">In lịch</button>
+    </form>
+
+    <p class="thong-bao" id="thong-bao" role="alert" hidden></p>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
