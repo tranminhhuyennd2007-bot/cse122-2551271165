@@ -1,0 +1,131 @@
+:root {
+  --black: #000000;
+  --page: #f1f2f5;
+  --red: #C62828;
+  --card: #FFFFFF;
+  --text: #1f2937;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+
+.khung-bai {
+  width: 760px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.tieu-de {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #4b5563;
+  letter-spacing: 0.4px;
+}
+
+/* ===== Khung đồng hồ nền đen ===== */
+.dong-ho {
+  width: 100%;
+  background: var(--black);
+  border-radius: 10px;
+  padding: 24px 10px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.chu-so {
+  display: block;
+  width: 144px;
+  max-width: 100%;
+  height: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.hai-cham {
+  display: block;
+  width: 56px;
+  max-width: 100%;
+  height: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* ===== Lời chào theo buổi ===== */
+.loi-chao {
+  margin: 0;
+  width: 100%;
+  max-width: 620px;
+  padding: 26px 24px;
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  color: var(--red);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 48px;
+  font-style: normal;
+  line-height: 1.2;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 14px 10px;
+  }
+
+  .tieu-de {
+    font-size: 17px;
+  }
+
+  .dong-ho {
+    padding: 16px 6px 26px;
+  }
+
+  .loi-chao {
+    font-size: 34px;
+    padding: 20px 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .loi-chao {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #15181c;
+  }
+
+  .tieu-de {
+    color: #cbd5e1;
+  }
+
+  .loi-chao {
+    background: #23272d;
+    color: #ef4444;
+  }
+}
