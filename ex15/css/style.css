@@ -1,0 +1,171 @@
+:root {
+  --shell: #111827;
+  --screen: #022c22;
+  --screen-text: #4ade80;
+  --num-key: #25313f;
+  --num-key-hover: #33465a;
+  --op-key: #0d6efd;
+  --op-key-hover: #3b82f6;
+  --clear-key: #dc2626;
+  --clear-key-hover: #ef4444;
+  --equals-key: #16a34a;
+  --equals-key-hover: #22c55e;
+  --text: #f9fafb;
+  --page: #eef2f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+
+.may-tinh {
+  width: 320px;
+  max-width: 100%;
+  background: var(--shell);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== Màn hình ===== */
+.man-hinh {
+  background: var(--screen);
+  color: var(--screen-text);
+  font-family: "Consolas", "Courier New", monospace;
+  text-align: right;
+  border-radius: 10px;
+  padding: 14px 14px 12px;
+  margin-bottom: 14px;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.phep-tinh {
+  font-size: 15px;
+  min-height: 20px;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ket-qua {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ket-qua.loi {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fca5a5;
+}
+
+/* ===== Bàn phím lưới 4 cột x 5 hàng ===== */
+.ban-phim {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.nut {
+  height: 56px;
+  border: none;
+  border-radius: 10px;
+  background: var(--num-key);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.nut:hover {
+  background: var(--num-key-hover);
+}
+
+.nut:active,
+.nut.nhan {
+  transform: translateY(1px) scale(0.97);
+  filter: brightness(1.15);
+}
+
+.nut:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.nut-khong {
+  grid-column: span 2;
+}
+
+.nut-phep-tinh {
+  background: var(--op-key);
+}
+
+.nut-phep-tinh:hover {
+  background: var(--op-key-hover);
+}
+
+.nut-chuc-nang {
+  background: var(--clear-key);
+}
+
+.nut-chuc-nang:hover {
+  background: var(--clear-key-hover);
+}
+
+.nut-bang {
+  background: var(--equals-key);
+}
+
+.nut-bang:hover {
+  background: var(--equals-key-hover);
+}
+
+/* ===== Giao diện tối ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b1120;
+  }
+}
+
+/* ===== Màn hình nhỏ ===== */
+@media (max-width: 360px) {
+  body {
+    padding: 12px;
+  }
+
+  .may-tinh {
+    padding: 12px;
+  }
+
+  .nut {
+    height: 50px;
+    font-size: 18px;
+  }
+
+  .ket-qua {
+    font-size: 30px;
+  }
+}
