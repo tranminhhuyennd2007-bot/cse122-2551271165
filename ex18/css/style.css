@@ -1,0 +1,136 @@
+/* Bài 18 – Bài viết “Bông điên điển” & Danh sách ẩm thực 2 cột */
+
+:root {
+  --cam-dam: #E65100;
+  --xanh-la: #2E7D32;
+  --nen-aside: #f4fbf4;
+  --nen-trang: #ffffff;
+  --chu: #1f2933;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px 48px;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--chu);
+  background: var(--nen-trang);
+}
+
+.trang {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* ---------- Tiêu đề chính 2 dòng ---------- */
+h1 {
+  margin: 0 0 24px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--cam-dam);
+}
+
+h1 span {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 400;
+}
+
+/* ---------- Bố cục bài báo 2 cột ---------- */
+.cot-bai {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.cot-trai p {
+  margin: 0 0 18px;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Drop cap chỉ cho đoạn văn đầu tiên */
+.cot-bai p:first-of-type::first-letter {
+  float: left;
+  margin: 10px 8px 0 0;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--cam-dam);
+}
+
+.cot-phai img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* ---------- Hộp phụ “Hương vị miền Nam” ---------- */
+aside {
+  margin-top: 28px;
+  padding: 20px 24px 14px;
+  border: 2px solid var(--xanh-la);
+  border-radius: 8px;
+  background: var(--nen-aside);
+}
+
+aside h2 {
+  margin: 0 0 8px;
+  font-size: 1.4em;
+  font-style: italic;
+  color: var(--xanh-la);
+}
+
+aside ul {
+  margin: 0;
+  padding-left: 22px;
+  columns: 2;
+  column-gap: 40px;
+}
+
+aside li {
+  margin-bottom: 8px;
+  break-inside: avoid;
+}
+
+/* ---------- Màn hình nhỏ ---------- */
+@media (max-width: 720px) {
+  body {
+    padding: 20px 14px 36px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .cot-bai {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .cot-phai {
+    order: -1;
+  }
+
+  aside ul {
+    columns: 1;
+  }
+}
+
+/* ---------- Chế độ tối ---------- */
+@media (prefers-color-scheme: dark) {
+  body {
+    --nen-trang: #11181c;
+    --chu: #e3e8ea;
+  }
+}
