@@ -1,0 +1,218 @@
+:root {
+  --red: #C62828;
+  --blue: #1565C0;
+  --footer-dark: #4b5563;
+  --text: #1f2937;
+  --panel: rgba(255, 255, 255, 0.94);
+  --card: #FFFFFF;
+  --border: #ccc;
+  --input-border: #c7ccd1;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #e9edf1 url("../images/Nen.gif") repeat;
+  background-size: auto;
+  color: var(--text);
+}
+
+main.khung-bai {
+  width: 420px;
+  max-width: 100%;
+}
+
+/* ===== Khung tờ lịch ===== */
+.khung-bai {
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 18px 24px;
+}
+
+.to-lich {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 12px 18px;
+  text-align: center;
+}
+
+.to-lich .nam {
+  color: var(--red);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.to-lich .thang {
+  color: var(--blue);
+  font-size: 18px;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.to-lich .ngay {
+  color: var(--red);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 8px 0 4px;
+}
+
+.to-lich .thu {
+  color: var(--blue);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* ===== Dòng lời chào ===== */
+.chao {
+  color: var(--red);
+  font-size: 17px;
+  font-style: italic;
+  text-align: center;
+  margin: 16px 0;
+}
+
+/* ===== Biểu mẫu tra cứu ===== */
+.form-lich {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  justify-content: center;
+  border: 2px solid var(--blue);
+  border-radius: 8px;
+  padding: 12px 10px;
+}
+
+.truong {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text);
+  text-align: center;
+}
+
+.truong span {
+  font-weight: 600;
+}
+
+.truong input {
+  width: 66px;
+  height: 32px;
+  padding: 4px 6px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  outline-color: var(--blue);
+}
+
+.truong input:focus-visible,
+.nut-in:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.nut-in {
+  height: 32px;
+  min-width: 64px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--footer-dark);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.nut-in:hover {
+  background: #374151;
+}
+
+.nut-in:active {
+  transform: translateY(1px);
+}
+
+/* ===== Thông báo lỗi khi dữ liệu không hợp lệ ===== */
+.thong-bao {
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--red);
+  background: #fdecec;
+  border: 1px solid #f5b5b5;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.thong-bao[hidden] {
+  display: none;
+}
+
+/* ===== Responsive: màn hình nhỏ ===== */
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .khung-bai {
+    padding: 16px 12px 18px;
+  }
+
+  .form-lich {
+    gap: 8px;
+    padding: 10px 8px;
+  }
+
+  .truong input {
+    width: 56px;
+  }
+
+  .to-lich .ngay {
+    font-size: 46px;
+  }
+}
+
+/* ===== Giao diện tối ===== */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #1a1d21;
+  }
+
+  .khung-bai {
+    background: rgba(30, 33, 38, 0.96);
+  }
+
+  .to-lich,
+  .truong input {
+    background: #2a2e34;
+    color: #e5e7eb;
+  }
+
+  .truong {
+    color: #e5e7eb;
+  }
+
+  .thong-bao {
+    background: #3b1f1f;
+    border-color: #7f1d1d;
+  }
+}
