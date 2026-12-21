@@ -32,6 +32,10 @@
       bieuThuc = so;
       return;
     }
+    if (bieuThuc === "−0") {
+      bieuThuc = "−" + so;
+      return;
+    }
     ganChuoi(so);
   }
 
@@ -49,6 +53,16 @@
   }
 
   function themToanTu(op) {
+    // Sau khi bấm "=", toán tử mới sẽ tính tiếp trên kết quả vừa có
+    if (vuaTinhXong) {
+      if (bieuThuc === "" || bieuThuc.indexOf("e") !== -1 || bieuThuc.indexOf("Không") !== -1) {
+        return;
+      }
+      vuaTinhXong = false;
+      oPhepTinh.textContent = "";
+      bieuThuc += op;
+      return;
+    }
     if (bieuThuc === "") {
       if (op === "−") {
         bieuThuc = "−";
@@ -70,10 +84,11 @@
   }
 
   function themNgoac(ngoac) {
+    if (vuaTinhXong) {
+      vuaTinhXong = false;
+      oPhepTinh.textContent = "";
+    }
     if (ngoac === "(") {
-      if (vuaTinhXong) {
-        vuaTinhXong = false;
-      }
       var cuoi1 = bieuThuc.charAt(bieuThuc.length - 1);
       if (cuoi1 !== "" && (laChuSo(cuoi1) || cuoi1 === ")" || cuoi1 === ".")) {
         bieuThuc += "×(";
@@ -214,7 +229,9 @@
   function hienThiTrongLucNhap() {
     oKetQua.classList.remove("loi");
     oPhepTinh.textContent = "";
-    if (bieuThuc === "") {
+    if (vuaTinhXong) {
+      oKetQua.textContent = dinhDangSo(Number(bieuThuc));
+    } else if (bieuThuc === "") {
       oKetQua.textContent = "0";
     } else {
       oKetQua.textContent = bieuThuc;
@@ -253,14 +270,13 @@
       oKetQua.classList.remove("loi");
       oKetQua.textContent = dinhDangSo(ketQua);
       var ketQuaGon = dinhDangSo(ketQua);
-      if (ketQuaGon.indexOf("e") === -1 && ketQuaGon.indexOf("Không") === -1) {
-        bieuThuc = ketQuaGon.replace("−", "-");
-      }
+      bieuThuc = ketQuaGon.indexOf("e") === -1 ? ketQuaGon.replace("−", "-") : "";
       vuaTinhXong = true;
     } catch (loi) {
       oPhepTinh.textContent = coKhoangTrang(dayDu);
       oKetQua.classList.add("loi");
       oKetQua.textContent = loi.message;
+      bieuThuc = "";
       vuaTinhXong = true;
     }
   }
