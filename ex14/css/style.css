@@ -1,0 +1,147 @@
+:root {
+  --green-dark: #2E7D32;
+  --green-deep: #1b5e20;
+  --yellow: #FFEB3B;
+  --border-light: #e0e6df;
+  --page: #ffffff;
+  --card: #ffffff;
+  --text: #1f2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+
+.trang-ky-quan {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+/* ===== Dải tiêu đề ===== */
+.dau-trang {
+  background: var(--green-dark);
+  color: var(--yellow);
+  text-align: center;
+  padding: 18px 16px;
+  border-radius: 4px;
+}
+
+.dau-trang h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* ===== Đoạn dẫn nhập ===== */
+.dan-nhap {
+  color: var(--green-deep);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 16px 24px;
+  margin: 8px 0 4px;
+  border-bottom: 1px solid #d7e3d8;
+}
+
+/* ===== Lưới 3 cột x 2 hàng ===== */
+.luoi-ky-quan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 20px 24px;
+}
+
+.the {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.the img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-bottom: 3px solid var(--green-dark);
+}
+
+.the .noi-dung {
+  padding: 12px 14px 14px;
+}
+
+.the h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--green-dark);
+}
+
+.the p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #374151;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 820px) {
+  .luoi-ky-quan {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .trang-ky-quan {
+    padding: 12px 10px 28px;
+  }
+
+  .dau-trang h1 {
+    font-size: 20px;
+  }
+
+  .dan-nhap {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .luoi-ky-quan {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 12px 10px;
+  }
+}
+
+/* ===== Giao diện tối ===== */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #121512;
+  }
+
+  .the {
+    background: #1e2420;
+    border-color: #2f3a32;
+  }
+
+  .the p {
+    color: #cbd5e1;
+  }
+
+  .dan-nhap {
+    border-bottom-color: #2f3a32;
+    color: #9be39e;
+  }
+}
