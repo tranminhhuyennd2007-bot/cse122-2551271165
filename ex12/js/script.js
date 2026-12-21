@@ -1,19 +1,19 @@
 (function () {
   "use strict";
 
-  var dinhDangThu = new Intl.DateTimeFormat("vi-VN", { weekday: "long" });
+  const dinhDangThu = new Intl.DateTimeFormat("vi-VN", { weekday: "long" });
 
-  var oNam = document.getElementById("o-nam");
-  var oThang = document.getElementById("o-thang");
-  var oNgay = document.getElementById("o-ngay");
-  var oThu = document.getElementById("o-thu");
-  var oChao = document.getElementById("loi-chao");
-  var thongBao = document.getElementById("thong-bao");
+  const oNam = document.getElementById("o-nam");
+  const oThang = document.getElementById("o-thang");
+  const oNgay = document.getElementById("o-ngay");
+  const oThu = document.getElementById("o-thu");
+  const oChao = document.getElementById("loi-chao");
+  const thongBao = document.getElementById("thong-bao");
 
-  var formLich = document.getElementById("form-lich");
-  var nhapNgay = document.getElementById("nhap-ngay");
-  var nhapThang = document.getElementById("nhap-thang");
-  var nhapNam = document.getElementById("nhap-nam");
+  const formLich = document.getElementById("form-lich");
+  const nhapNgay = document.getElementById("nhap-ngay");
+  const nhapThang = document.getElementById("nhap-thang");
+  const nhapNam = document.getElementById("nhap-nam");
 
   // Intl.DateTimeFormat vi-VN có thể viết hoa "Thứ Hai" -> chuẩn hóa về "Thứ hai" như mẫu
   function chuanHoaThu(chuoi) {
@@ -24,7 +24,7 @@
   }
 
   function layLoiChao() {
-    var gio = new Date().getHours();
+    const gio = new Date().getHours();
     if (gio < 12) {
       return "Chào buổi sáng!";
     }
@@ -35,7 +35,7 @@
   }
 
   function hienThiLich(ngay, thang, nam) {
-    var ngayThat = new Date(nam, thang - 1, ngay);
+    const ngayThat = new Date(nam, thang - 1, ngay);
 
     oNam.textContent = String(nam);
     oThang.textContent = "Tháng " + thang;
@@ -47,7 +47,7 @@
     if (text === null || text === undefined) {
       return NaN;
     }
-    var gon = String(text).trim();
+    const gon = String(text).trim();
     if (gon === "") {
       return NaN;
     }
@@ -64,7 +64,7 @@
     if (thang < 1 || thang > 12) {
       return "Tháng phải nằm trong khoảng 1 – 12.";
     }
-    var soNgayTrongThang = new Date(nam, thang, 0).getDate();
+    const soNgayTrongThang = new Date(nam, thang, 0).getDate();
     if (ngay < 1 || ngay > soNgayTrongThang) {
       return "Tháng " + thang + " năm " + nam + " chỉ có " + soNgayTrongThang + " ngày.";
     }
@@ -81,14 +81,14 @@
     }
   }
 
-  formLich.addEventListener("submit", function (event) {
+  formLich.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    var ngay = vaoSoChu(nhapNgay.value);
-    var thang = vaoSoChu(nhapThang.value);
-    var nam = vaoSoChu(nhapNam.value);
+    const ngay = vaoSoChu(nhapNgay.value);
+    const thang = vaoSoChu(nhapThang.value);
+    const nam = vaoSoChu(nhapNam.value);
 
-    var loi = kiemTra(ngay, thang, nam);
+    const loi = kiemTra(ngay, thang, nam);
     if (loi) {
       hienThongBao(loi);
       return;
@@ -100,10 +100,10 @@
 
   // Khởi tạo: lấy ngày hiện tại của máy để in lịch ban đầu
   (function khoiTao() {
-    var homNay = new Date();
-    var ngay = homNay.getDate();
-    var thang = homNay.getMonth() + 1;
-    var nam = homNay.getFullYear();
+    const homNay = new Date();
+    const ngay = homNay.getDate();
+    const thang = homNay.getMonth() + 1;
+    const nam = homNay.getFullYear();
 
     nhapNgay.value = ngay;
     nhapThang.value = thang;

@@ -26,7 +26,11 @@ ex13/
     └── demo.jpg        # Ảnh minh họa giao diện
 ```
 
-## Cách chạy
+## Cài đặt
+
+Không cần cài đặt thêm: đây là trang tĩnh (HTML, CSS, JavaScript thuần), chỉ cần trình duyệt Chrome, Edge hoặc Firefox phiên bản mới.
+
+## Cách sử dụng
 
 1. Mở `index.html` bằng trình duyệt (hoặc chạy `python -m http.server` trong thư mục `ex13`).
 2. Quan sát đồng hồ nhảy giây, dấu hai chấm nhấp nháy và lời chào theo giờ.
@@ -35,7 +39,7 @@ ex13/
 
 - HTML5 (`main`, `section`, `img` có `width`/`height`/`alt`)
 - CSS3: biến `:root`, Flexbox, `@media` responsive, `prefers-color-scheme`
-- JavaScript:
+- JavaScript (ES6+): const/let, arrow function, template literal
   - `Math.floor(n / 10)`, `n % 10` để chọn ảnh `00.gif`–`09.gif`
   - `setInterval(capNhat, 1000)`
   - `new Date().getHours()` cho lời chào và hiệu ứng nhấp nháy dấu hai chấm

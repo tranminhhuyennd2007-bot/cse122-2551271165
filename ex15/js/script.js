@@ -1,21 +1,16 @@
 (function () {
   "use strict";
 
-  var oPhepTinh = document.getElementById("phep-tinh");
-  var oKetQua = document.getElementById("ket-qua");
-  var banPhim = document.getElementById("ban-phim");
+  const oPhepTinh = document.getElementById("phep-tinh");
+  const oKetQua = document.getElementById("ket-qua");
+  const banPhim = document.getElementById("ban-phim");
 
-  var bieuThuc = "";
-  var vuaTinhXong = false;
-  var TOAN_TU = ["+", "−", "×", "÷", "%"];
+  const TOAN_TU = ["+", "−", "×", "÷", "%"];
+  let bieuThuc = "";
+  let vuaTinhXong = false;
 
-  function laToanTu(kyTu) {
-    return TOAN_TU.indexOf(kyTu) !== -1;
-  }
-
-  function laChuSo(kyTu) {
-    return kyTu >= "0" && kyTu <= "9";
-  }
+  const laToanTu = (kyTu) => TOAN_TU.includes(kyTu);
+  const laChuSo = (kyTu) => kyTu >= "0" && kyTu <= "9";
 
   function ganChuoi(s) {
     // Cho phép gõ số sau phép "=": bắt đầu biểu thức mới
@@ -41,11 +36,12 @@
 
   function themDauCham() {
     // Không cho phép hai dấu chấm liên tiếp trong cùng một số
-    var phanCuoi = bieuThuc.split(/[+−×÷%()]/).pop();
-    if (phanCuoi.indexOf(".") !== -1) {
+    const phanCuoi = bieuThuc.split(/[+−×÷%()]/).pop();
+    if (phanCuoi.includes(".")) {
       return;
     }
-    if (bieuThuc === "" || laToanTu(bieuThuc.charAt(bieuThuc.length - 1)) || bieuThuc.charAt(bieuThuc.length - 1) === "(") {
+    const cuoi = bieuThuc.slice(-1);
+    if (bieuThuc === "" || laToanTu(cuoi) || cuoi === "(") {
       ganChuoi("0.");
       return;
     }
@@ -55,7 +51,7 @@
   function themToanTu(op) {
     // Sau khi bấm "=", toán tử mới sẽ tính tiếp trên kết quả vừa có
     if (vuaTinhXong) {
-      if (bieuThuc === "" || bieuThuc.indexOf("e") !== -1 || bieuThuc.indexOf("Không") !== -1) {
+      if (bieuThuc === "" || bieuThuc.includes("e") || bieuThuc.includes("Không")) {
         return;
       }
       vuaTinhXong = false;
@@ -69,7 +65,7 @@
       }
       return;
     }
-    var cuoi = bieuThuc.charAt(bieuThuc.length - 1);
+    const cuoi = bieuThuc.slice(-1);
     if (cuoi === "(") {
       if (op === "−") {
         bieuThuc += op;
@@ -88,9 +84,9 @@
       vuaTinhXong = false;
       oPhepTinh.textContent = "";
     }
+    const cuoi = bieuThuc.slice(-1);
     if (ngoac === "(") {
-      var cuoi1 = bieuThuc.charAt(bieuThuc.length - 1);
-      if (cuoi1 !== "" && (laChuSo(cuoi1) || cuoi1 === ")" || cuoi1 === ".")) {
+      if (cuoi !== "" && (laChuSo(cuoi) || cuoi === ")" || cuoi === ".")) {
         bieuThuc += "×(";
       } else {
         bieuThuc += "(";
@@ -98,10 +94,9 @@
       return;
     }
     // Dấu ")": chỉ thêm khi số ngoặc mở lớn hơn số ngoặc đóng và biểu thức không kết thúc bằng toán tử/"("
-    var mo = (bieuThuc.match(/\(/g) || []).length;
-    var dong = (bieuThuc.match(/\)/g) || []).length;
-    var cuoi2 = bieuThuc.charAt(bieuThuc.length - 1);
-    if (mo > dong && cuoi2 !== "" && !laToanTu(cuoi2) && cuoi2 !== "(") {
+    const soMo = (bieuThuc.match(/\(/g) || []).length;
+    const soDong = (bieuThuc.match(/\)/g) || []).length;
+    if (soMo > soDong && cuoi !== "" && !laToanTu(cuoi) && cuoi !== "(") {
       bieuThuc += ")";
     }
   }
@@ -115,11 +110,11 @@
   }
 
   function dinhDangSo(so) {
-    if (!isFinite(so)) {
+    if (!Number.isFinite(so)) {
       return "Không chia được cho 0";
     }
-    var lamTron = Math.round((so + Number.EPSILON) * 1e10) / 1e10;
-    var chuoi = String(lamTron);
+    const lamTron = Math.round((so + Number.EPSILON) * 1e10) / 1e10;
+    let chuoi = String(lamTron);
     if (Math.abs(lamTron) >= 1e15) {
       chuoi = lamTron.toExponential(6).replace(/\.?0+e/, "e");
     }
@@ -128,12 +123,12 @@
 
   /* Máy toán học nhỏ: đọc biểu thức theo thứ tự ưu tiên và không dùng eval() */
   function tachToken(chuoi) {
-    var token = [];
-    var i = 0;
+    const token = [];
+    let i = 0;
     while (i < chuoi.length) {
-      var c = chuoi.charAt(i);
+      const c = chuoi.charAt(i);
       if (laChuSo(c) || c === ".") {
-        var so = "";
+        let so = "";
         while (i < chuoi.length && (laChuSo(chuoi.charAt(i)) || chuoi.charAt(i) === ".")) {
           so += chuoi.charAt(i);
           i++;
@@ -150,26 +145,26 @@
   }
 
   function tinhBieuThuc(chuoi) {
-    var token = tachToken(chuoi);
-    var viTri = 0;
+    const token = tachToken(chuoi);
+    let viTri = 0;
 
     function bieuThucCongTru() {
-      var giaTri = bieuThucNhanChia();
+      let giaTri = bieuThucNhanChia();
       while (token[viTri] && (token[viTri].loai === "+" || token[viTri].loai === "−")) {
-        var op = token[viTri].loai;
+        const op = token[viTri].loai;
         viTri++;
-        var phai = bieuThucNhanChia();
+        const phai = bieuThucNhanChia();
         giaTri = op === "+" ? giaTri + phai : giaTri - phai;
       }
       return giaTri;
     }
 
     function bieuThucNhanChia() {
-      var giaTri = bieuThucDon();
+      let giaTri = bieuThucDon();
       while (token[viTri] && (token[viTri].loai === "×" || token[viTri].loai === "÷" || token[viTri].loai === "%")) {
-        var op = token[viTri].loai;
+        const op = token[viTri].loai;
         viTri++;
-        var phai = bieuThucDon();
+        const phai = bieuThucDon();
         if (op === "×") {
           giaTri *= phai;
         } else if (op === "÷") {
@@ -185,7 +180,7 @@
     }
 
     function bieuThucDon() {
-      var tk = token[viTri];
+      const tk = token[viTri];
       if (!tk) {
         throw new Error("Biểu thức chưa đầy đủ");
       }
@@ -203,7 +198,7 @@
       }
       if (tk.loai === "(") {
         viTri++;
-        var trongNgoac = bieuThucCongTru();
+        const trongNgoac = bieuThucCongTru();
         if (!token[viTri] || token[viTri].loai !== ")") {
           throw new Error("Thiếu dấu đóng ngoặc");
         }
@@ -216,11 +211,11 @@
     if (token.length === 0) {
       throw new Error("Biểu thức trống");
     }
-    var ketQua = bieuThucCongTru();
+    const ketQua = bieuThucCongTru();
     if (viTri < token.length) {
       throw new Error("Biểu thức không hợp lệ");
     }
-    if (!isFinite(ketQua)) {
+    if (!Number.isFinite(ketQua)) {
       throw new Error("Không chia được cho 0");
     }
     return ketQua;
@@ -238,39 +233,38 @@
     }
   }
 
-  function coKhoangTrang(chuoi) {
-    return chuoi
+  const coKhoangTrang = (chuoi) =>
+    chuoi
       .replace(/×/g, " × ")
       .replace(/÷/g, " ÷ ")
       .replace(/\+/g, " + ")
       .replace(/−/g, " − ")
       .replace(/%/g, " % ")
       .replace(/\s+/g, " ");
-  }
 
   function tinhKetQua() {
     if (bieuThuc === "") {
       return;
     }
     // Tự đóng các ngoặc còn thiếu để tiện cho người dùng
-    var mo = (bieuThuc.match(/\(/g) || []).length;
-    var dong = (bieuThuc.match(/\)/g) || []).length;
-    var dayDu = bieuThuc;
-    while (mo > dong) {
+    let soMo = (bieuThuc.match(/\(/g) || []).length;
+    const soDong = (bieuThuc.match(/\)/g) || []).length;
+    let dayDu = bieuThuc;
+    while (soMo > soDong) {
       dayDu += ")";
-      dong++;
+      soMo--;
     }
     // Bỏ toán tử treo ở cuối
-    while (dayDu.length > 0 && laToanTu(dayDu.charAt(dayDu.length - 1))) {
+    while (dayDu.length > 0 && laToanTu(dayDu.slice(-1))) {
       dayDu = dayDu.slice(0, -1);
     }
     try {
-      var ketQua = tinhBieuThuc(dayDu);
+      const ketQua = tinhBieuThuc(dayDu);
       oPhepTinh.textContent = coKhoangTrang(dayDu) + " =";
       oKetQua.classList.remove("loi");
       oKetQua.textContent = dinhDangSo(ketQua);
-      var ketQuaGon = dinhDangSo(ketQua);
-      bieuThuc = ketQuaGon.indexOf("e") === -1 ? ketQuaGon.replace("−", "-") : "";
+      const ketQuaGon = dinhDangSo(ketQua);
+      bieuThuc = ketQuaGon.includes("e") ? "" : ketQuaGon.replace("−", "-");
       vuaTinhXong = true;
     } catch (loi) {
       oPhepTinh.textContent = coKhoangTrang(dayDu);
@@ -304,42 +298,37 @@
     hienThiTrongLucNhap();
   }
 
-  banPhim.addEventListener("click", function (event) {
-    var nut = event.target.closest("button.nut");
+  const PHIM_THEO_MA = {
+    "+": "+",
+    "-": "−",
+    "*": "×",
+    x: "×",
+    X: "×",
+    "/": "÷",
+    "%": "%",
+    "(": "(",
+    ")": ")",
+    ".": ".",
+    ",": ".",
+    "=": "equals",
+    Enter: "equals",
+    Escape: "clear",
+    c: "clear",
+    C: "clear",
+    Delete: "clear"
+  };
+
+  banPhim.addEventListener("click", (event) => {
+    const nut = event.target.closest("button.nut");
     if (!nut) {
       return;
     }
-    if (nut.dataset.action) {
-      xuLyPhim(nut.dataset.action);
-    } else {
-      xuLyPhim(nut.dataset.value);
-    }
+    xuLyPhim(nut.dataset.action || nut.dataset.value);
   });
 
-  document.addEventListener("keydown", function (event) {
-    var phim = event.key;
-    var chucNang = "";
-    if (phim >= "0" && phim <= "9") {
-      chucNang = phim;
-    } else if (phim === "." || phim === ",") {
-      chucNang = ".";
-    } else if (phim === "+") {
-      chucNang = "+";
-    } else if (phim === "-") {
-      chucNang = "−";
-    } else if (phim === "*" || phim.toLowerCase() === "x") {
-      chucNang = "×";
-    } else if (phim === "/") {
-      chucNang = "÷";
-    } else if (phim === "%") {
-      chucNang = "%";
-    } else if (phim === "(" || phim === ")") {
-      chucNang = phim;
-    } else if (phim === "Enter" || phim === "=") {
-      chucNang = "equals";
-    } else if (phim === "Escape" || phim === "c" || phim === "C" || phim === "Delete") {
-      chucNang = "clear";
-    } else if (phim === "Backspace") {
+  document.addEventListener("keydown", (event) => {
+    const phim = event.key;
+    if (phim === "Backspace") {
       if (vuaTinhXong) {
         xoaHet();
         return;
@@ -348,6 +337,7 @@
       hienThiTrongLucNhap();
       return;
     }
+    const chucNang = laChuSo(phim) ? phim : PHIM_THEO_MA[phim] || "";
     if (chucNang) {
       // Chặn hành vi mặc định (ví dụ "/" mở tìm kiếm nhanh, Enter kích hoạt nút đang focus)
       event.preventDefault();

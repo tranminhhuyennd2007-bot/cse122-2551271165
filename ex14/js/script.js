@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var KY_QUAN = [
+  const KY_QUAN = [
     {
       stt: 1,
       ten: "Vịnh Hạ Long",
@@ -40,33 +40,42 @@
     }
   ];
 
-  var luoi = document.getElementById("luoi-ky-quan");
+  const luoi = document.getElementById("luoi-ky-quan");
+  if (!luoi) {
+    return;
+  }
 
-  KY_QUAN.forEach(function (kq) {
-    var the = document.createElement("article");
-    the.className = "the";
-
-    var anh = document.createElement("img");
+  const taoAnh = (kq) => {
+    const anh = document.createElement("img");
     anh.src = kq.anh;
     anh.alt = kq.ten;
     anh.width = 1024;
     anh.height = 150;
     anh.loading = "lazy";
     anh.decoding = "async";
+    return anh;
+  };
 
-    var noiDung = document.createElement("div");
+  const taoPhanChu = (kq) => {
+    const noiDung = document.createElement("div");
     noiDung.className = "noi-dung";
 
-    var tieuDe = document.createElement("h2");
-    tieuDe.textContent = kq.stt + ". " + kq.ten;
+    const tieuDe = document.createElement("h2");
+    tieuDe.textContent = `${kq.stt}. ${kq.ten}`;
 
-    var moTa = document.createElement("p");
+    const moTa = document.createElement("p");
     moTa.textContent = kq.moTa;
 
-    noiDung.appendChild(tieuDe);
-    noiDung.appendChild(moTa);
-    the.appendChild(anh);
-    the.appendChild(noiDung);
-    luoi.appendChild(the);
-  });
+    noiDung.append(tieuDe, moTa);
+    return noiDung;
+  };
+
+  const taoThe = (kq) => {
+    const the = document.createElement("article");
+    the.className = "the";
+    the.append(taoAnh(kq), taoPhanChu(kq));
+    return the;
+  };
+
+  luoi.replaceChildren(...KY_QUAN.map(taoThe));
 })();

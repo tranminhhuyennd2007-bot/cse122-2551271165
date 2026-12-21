@@ -1,25 +1,23 @@
 (function () {
   "use strict";
 
-  var ANH_SO = 144;
-  var ANH_HAI_CHAM = 56;
+  const ANH_SO = 144;
+  const ANH_HAI_CHAM = 56;
 
-  var gioChuc = document.getElementById("gio-chuc");
-  var gioDonVi = document.getElementById("gio-don-vi");
-  var phutChuc = document.getElementById("phut-chuc");
-  var phutDonVi = document.getElementById("phut-don-vi");
-  var giayChuc = document.getElementById("giay-chuc");
-  var giayDonVi = document.getElementById("giay-don-vi");
-  var haiCham1 = document.getElementById("hai-cham-1");
-  var haiCham2 = document.getElementById("hai-cham-2");
-  var oLoiChao = document.getElementById("loi-chao");
+  const gioChuc = document.getElementById("gio-chuc");
+  const gioDonVi = document.getElementById("gio-don-vi");
+  const phutChuc = document.getElementById("phut-chuc");
+  const phutDonVi = document.getElementById("phut-don-vi");
+  const giayChuc = document.getElementById("giay-chuc");
+  const giayDonVi = document.getElementById("giay-don-vi");
+  const haiCham1 = document.getElementById("hai-cham-1");
+  const haiCham2 = document.getElementById("hai-cham-2");
+  const oLoiChao = document.getElementById("loi-chao");
 
-  function duongDanSo(n) {
-    return "images/" + (n < 10 ? "0" + n : String(n)) + ".gif";
-  }
+  const duongDanSo = (n) => `images/${String(n).padStart(2, "0")}.gif`;
 
   function datSo(oAnh, n) {
-    var tenAnh = duongDanSo(n);
+    const tenAnh = duongDanSo(n);
     if (!oAnh.src.endsWith(tenAnh)) {
       oAnh.src = tenAnh;
     }
@@ -27,19 +25,19 @@
 
   function layLoiChao(gio) {
     if (gio < 12) {
-      return "Chào buổi sáng";
+      return "Chào buổi sáng!";
     }
     if (gio < 18) {
-      return "Chào buổi chiều";
+      return "Chào buổi chiều!";
     }
-    return "Chào buổi tối";
+    return "Chào buổi tối!";
   }
 
   function capNhat() {
-    var bayGio = new Date();
-    var gio = bayGio.getHours();
-    var phut = bayGio.getMinutes();
-    var giay = bayGio.getSeconds();
+    const bayGio = new Date();
+    const gio = bayGio.getHours();
+    const phut = bayGio.getMinutes();
+    const giay = bayGio.getSeconds();
 
     datSo(gioChuc, Math.floor(gio / 10));
     datSo(gioDonVi, gio % 10);
@@ -51,9 +49,9 @@
     oLoiChao.textContent = layLoiChao(gio);
 
     // Dấu hai chấm nhấp nháy theo giây chẵn/lẻ
-    var hien = giay % 2 === 0;
-    haiCham1.style.opacity = hien ? "1" : "0.15";
-    haiCham2.style.opacity = hien ? "1" : "0.15";
+    const tatHien = giay % 2 !== 0;
+    haiCham1.classList.toggle("mo-di", tatHien);
+    haiCham2.classList.toggle("mo-di", tatHien);
   }
 
   capNhat();

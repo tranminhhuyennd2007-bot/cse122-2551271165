@@ -27,7 +27,11 @@ ex16/
     └── demo.jpg        # Ảnh minh họa giao diện
 ```
 
-## Cách chạy
+## Cài đặt
+
+Không cần cài đặt thêm: đây là trang tĩnh (HTML, CSS, JavaScript thuần), chỉ cần trình duyệt Chrome, Edge hoặc Firefox phiên bản mới.
+
+## Cách sử dụng
 
 1. Mở `index.html` bằng trình duyệt (hoặc chạy `python -m http.server` trong thư mục `ex16`).
 2. Nhập tên việc và bấm **Thêm** hoặc Enter; nhấp dòng/ô vuông để đánh dấu hoàn thành; bấm **Xoá** để xoá.
@@ -37,7 +41,7 @@ ex16/
 
 - HTML5 ngữ nghĩa (`main`, `article`, `header`, `form`, `ul`, `li`, `footer`)
 - CSS3: biến `:root`, Flexbox, `:focus-visible`, `@media` responsive, `prefers-color-scheme`
-- JavaScript:
+- JavaScript (ES6+): const/let, arrow function, template literal, `replaceChildren`, `?.`
   - Mảng đối tượng `congViec` lưu trạng thái `{ id, ten, xong }`
   - `createElement`, `appendChild`, `replaceChild`, `dataset`, `classList`
   - Uỷ quyền sự kiện `click`, `dblclick` trên danh sách và `submit` trên biểu mẫu

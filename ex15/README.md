@@ -29,7 +29,11 @@ ex15/
     └── demo.jpg        # Ảnh minh họa giao diện
 ```
 
-## Cách chạy
+## Cài đặt
+
+Không cần cài đặt thêm: đây là trang tĩnh (HTML, CSS, JavaScript thuần), chỉ cần trình duyệt Chrome, Edge hoặc Firefox phiên bản mới.
+
+## Cách sử dụng
 
 1. Mở `index.html` bằng trình duyệt (hoặc chạy `python -m http.server` trong thư mục `ex15`).
 2. Bấm các phím trên bàn phím ảo hoặc gõ trực tiếp từ bàn phím máy tính.
@@ -39,7 +43,7 @@ ex15/
 
 - HTML5 (`main`, `section`, `button`, `aria-label`, `data-value`)
 - CSS3: biến `:root`, CSS Grid, `:hover`/`:active`/`:focus-visible`, `@media`
-- JavaScript:
+- JavaScript (ES6+): const/let, arrow function, template literal, `replaceChildren`, `?.`
   - Quản lý trạng thái biểu thức, chống nhập sai dấu chấm/toán tử liên tiếp, tự đóng ngoặc thiếu
   - Bộ phân tích biểu thức (tokenizer + đệ quy) thay cho `eval()`
   - Lắng nghe sự kiện `click` và `keydown`

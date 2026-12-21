@@ -31,16 +31,20 @@ ex14/
     └── demo.jpg            # Ảnh minh họa giao diện
 ```
 
-## Cách chạy
+## Cài đặt
+
+Không cần cài đặt thêm: đây là trang tĩnh (HTML, CSS, JavaScript thuần), chỉ cần trình duyệt Chrome, Edge hoặc Firefox phiên bản mới.
+
+## Cách sử dụng
 
 1. Mở `index.html` bằng trình duyệt (hoặc chạy `python -m http.server` trong thư mục `ex14`).
 2. Cuộn trang để xem đủ 6 thẻ kỳ quan; thu nhỏ cửa sổ để kiểm tra lưới responsive (3 → 2 → 1 cột).
 
 ## Công nghệ
 
-- HTML5 ngữ nghĩa (`main`, `header`, `section`, `article`, `h1`, `h2`)
+- HTML5 ngữ nghĩa (`header`, `main`, `section`, `article`, `footer`, `h1`, `h2`)
 - CSS3: biến `:root`, CSS Grid `repeat(3, 1fr)`, `object-fit: cover`, `@media` responsive, `prefers-color-scheme`
-- JavaScript: mảng đối tượng `KY_QUAN`, `forEach`, `document.createElement`
+- JavaScript (ES6+): mảng đối tượng `KY_QUAN`, `map`, arrow function, `document.createElement`, `replaceChildren`
 
 ## Tác giả
 

@@ -32,7 +32,11 @@ ex17/
     └── demo.jpg        # Ảnh minh họa giao diện
 ```
 
-## Cách chạy
+## Cài đặt
+
+Không cần cài đặt thêm: đây là trang tĩnh (HTML, CSS, JavaScript thuần), chỉ cần trình duyệt Chrome, Edge hoặc Firefox phiên bản mới.
+
+## Cách sử dụng
 
 1. Mở `index.html` bằng trình duyệt (hoặc chạy `python -m http.server` trong thư mục `ex17`).
 2. Thử nhập: Họ tên `Nguyễn Văn An`, Email `an.nv@`, Mật khẩu `123`, Xác nhận `123456` rồi bấm **Đăng ký** để xem thông báo lỗi/hợp lệ dưới từng ô.
@@ -42,7 +46,7 @@ ex17/
 
 - HTML5 (`form`, `label`, `input`, `novalidate`, `aria-live`, `aria-invalid`)
 - CSS3: biến `:root`, `:focus-visible`, trạng thái `input.loi` / `input.ok`, `@media` responsive, `prefers-color-scheme`
-- JavaScript:
+- JavaScript (ES6+): const/let, arrow function, template literal, `replaceChildren`, `?.`
   - Biểu thức chính quy `EMAIL_RE` kiểm tra email
   - Các hàm `kiemTraHoTen`, `kiemTraEmail`, `kiemTraMatKhau`, `kiemTraXacNhan`
   - Lắng nghe sự kiện `submit` (với `event.preventDefault()`) và `input` trên từng ô

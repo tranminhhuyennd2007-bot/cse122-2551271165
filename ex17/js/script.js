@@ -1,17 +1,21 @@
 (function () {
   "use strict";
 
-  var formDk = document.getElementById("form-dk");
-  var hoTen = document.getElementById("ho-ten");
-  var email = document.getElementById("email");
-  var matKhau = document.getElementById("mat-khau");
-  var xacNhan = document.getElementById("xac-nhan");
+  const formDk = document.getElementById("form-dk");
+  const hoTen = document.getElementById("ho-ten");
+  const email = document.getElementById("email");
+  const matKhau = document.getElementById("mat-khau");
+  const xacNhan = document.getElementById("xac-nhan");
+  const tbHoTen = document.getElementById("tb-ho-ten");
+  const tbEmail = document.getElementById("tb-email");
+  const tbMatKhau = document.getElementById("tb-mat-khau");
+  const tbXacNhan = document.getElementById("tb-xac-nhan");
 
-  var EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
+  const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
 
-  /* Hàm kiểm tra: trả về chuỗi lỗi, hoặc "" nếu hợp lệ */
+  /* Mỗi hàm kiểm tra trả về chuỗi lỗi, hoặc "" nếu hợp lệ */
   function kiemTraHoTen(giaTri) {
-    var ten = giaTri.trim();
+    const ten = giaTri.trim();
     if (ten === "") {
       return "Họ và tên không được để trống";
     }
@@ -22,26 +26,26 @@
   }
 
   function kiemTraEmail(giaTri) {
-    var mail = giaTri.trim();
+    const mail = giaTri.trim();
     if (mail === "") {
       return "Email không được để trống";
     }
-    var viTriAt = mail.indexOf("@");
+    const viTriAt = mail.indexOf("@");
     if (viTriAt === -1) {
       return "Email không hợp lệ (thiếu ký tự @)";
     }
     if (mail.indexOf("@", viTriAt + 1) !== -1) {
       return "Email không hợp lệ (có nhiều ký tự @)";
     }
-    var tenTruoc = mail.slice(0, viTriAt);
-    var tenMien = mail.slice(viTriAt + 1);
+    const tenTruoc = mail.slice(0, viTriAt);
+    const tenMien = mail.slice(viTriAt + 1);
     if (tenTruoc === "") {
       return "Email không hợp lệ (thiếu tên người dùng)";
     }
     if (tenMien === "") {
       return "Email không hợp lệ (thiếu tên miền)";
     }
-    if (tenMien.indexOf(".") === -1 || /(^\.)|(\.$)|(\.\.)/.test(tenMien)) {
+    if (tenMien.includes(".") === false || /(^\.)|(\.$)|(\.\.)/.test(tenMien)) {
       return "Email không hợp lệ (tên miền chưa đúng định dạng)";
     }
     if (!EMAIL_RE.test(mail)) {
@@ -99,29 +103,19 @@
     return datTrangThai(oNhap, oThongBao, hamKiemTra(oNhap.value));
   }
 
-  var tbHoTen = document.getElementById("tb-ho-ten");
-  var tbEmail = document.getElementById("tb-email");
-  var tbMatKhau = document.getElementById("tb-mat-khau");
-  var tbXacNhan = document.getElementById("tb-xac-nhan");
-
-  function kiemTraTatCa() {
-    var ok1 = kiemTraTruong(hoTen, tbHoTen, kiemTraHoTen, false);
-    var ok2 = kiemTraTruong(email, tbEmail, kiemTraEmail, false);
-    var ok3 = kiemTraTruong(matKhau, tbMatKhau, kiemTraMatKhau, false);
-    var ok4 = kiemTraTruong(xacNhan, tbXacNhan, kiemTraXacNhan, false);
-    return ok1 && ok2 && ok3 && ok4;
-  }
+  const kiemTraTatCa = () =>
+    [
+      kiemTraTruong(hoTen, tbHoTen, kiemTraHoTen, false),
+      kiemTraTruong(email, tbEmail, kiemTraEmail, false),
+      kiemTraTruong(matKhau, tbMatKhau, kiemTraMatKhau, false),
+      kiemTraTruong(xacNhan, tbXacNhan, kiemTraXacNhan, false)
+    ].every(Boolean);
 
   /* Khi người dùng gõ sửa: kiểm tra lại trường đó ngay lập tức */
-  hoTen.addEventListener("input", function () {
-    kiemTraTruong(hoTen, tbHoTen, kiemTraHoTen, true);
-  });
+  hoTen.addEventListener("input", () => kiemTraTruong(hoTen, tbHoTen, kiemTraHoTen, true));
+  email.addEventListener("input", () => kiemTraTruong(email, tbEmail, kiemTraEmail, true));
 
-  email.addEventListener("input", function () {
-    kiemTraTruong(email, tbEmail, kiemTraEmail, true);
-  });
-
-  matKhau.addEventListener("input", function () {
+  matKhau.addEventListener("input", () => {
     kiemTraTruong(matKhau, tbMatKhau, kiemTraMatKhau, true);
     // Nếu ô xác nhận đã có nội dung thì kiểm tra lại luôn cho khớp
     if (xacNhan.value !== "") {
@@ -129,27 +123,19 @@
     }
   });
 
-  xacNhan.addEventListener("input", function () {
-    kiemTraTruong(xacNhan, tbXacNhan, kiemTraXacNhan, true);
-  });
+  xacNhan.addEventListener("input", () => kiemTraTruong(xacNhan, tbXacNhan, kiemTraXacNhan, true));
 
-  formDk.addEventListener("submit", function (ev) {
+  formDk.addEventListener("submit", (ev) => {
     ev.preventDefault();
-    var cu = formDk.querySelector(".thong-bao-thanh-cong");
-    if (cu) {
-      cu.remove();
-    }
+    formDk.querySelector(".thong-bao-thanh-cong")?.remove();
     if (kiemTraTatCa()) {
-      var thongBao = document.createElement("p");
+      const thongBao = document.createElement("p");
       thongBao.className = "thong-bao-thanh-cong";
       thongBao.setAttribute("role", "status");
       thongBao.textContent = "✓ Đăng ký thành công! Dữ liệu hợp lệ đã được gửi.";
-      formDk.insertBefore(thongBao, formDk.firstChild);
+      formDk.prepend(thongBao);
     } else {
-      var dauTien = formDk.querySelector("input.loi");
-      if (dauTien) {
-        dauTien.focus();
-      }
+      formDk.querySelector("input.loi")?.focus();
     }
   });
 })();

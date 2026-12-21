@@ -73,6 +73,10 @@ body {
   transition: opacity 0.2s ease;
 }
 
+.hai-cham.mo-di {
+  opacity: 0.15;
+}
+
 /* ===== Lời chào theo buổi ===== */
 .loi-chao {
   margin: 0;

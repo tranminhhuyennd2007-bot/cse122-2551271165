@@ -26,7 +26,11 @@ ex12/
     └── demo.jpg        # Ảnh minh họa giao diện
 ```
 
-## Cách chạy
+## Cài đặt
+
+Không cần cài đặt thêm: đây là trang tĩnh (HTML, CSS, JavaScript thuần), chỉ cần trình duyệt Chrome, Edge hoặc Firefox phiên bản mới.
+
+## Cách sử dụng
 
 1. Mở tệp `index.html` trực tiếp bằng trình duyệt, hoặc dùng Live Server / `python -m http.server` trong thư mục `ex12`.
 2. Nhập Ngày, Tháng, Năm rồi nhấn **In lịch** (hoặc Enter) để xem thứ trong tuần.
@@ -36,7 +40,7 @@ ex12/
 
 - HTML5 ngữ nghĩa (`main`, `section`, `form`, `label`)
 - CSS3: biến `:root`, Flexbox, `@media` responsive, `prefers-color-scheme`
-- JavaScript (ES5, IIFE):
+- JavaScript (ES6+, IIFE):
   - `new Date(year, monthIndex, day)`
   - `Intl.DateTimeFormat('vi-VN', { weekday: 'long' })`
   - Sự kiện `submit` + `event.preventDefault()`

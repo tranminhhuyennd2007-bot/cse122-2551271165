@@ -1,97 +1,82 @@
 (function () {
   "use strict";
 
-  var danhSach = document.getElementById("danh-sach");
-  var formThem = document.getElementById("form-them");
-  var oNhapViec = document.getElementById("o-nhap-viec");
-  var thongKe = document.getElementById("thong-ke");
+  const danhSach = document.getElementById("danh-sach");
+  const formThem = document.getElementById("form-them");
+  const oNhapViec = document.getElementById("o-nhap-viec");
+  const thongKe = document.getElementById("thong-ke");
 
   /* Mảng trạng thái công việc */
-  var congViec = [
+  let congViec = [
     { id: 1, ten: "Đọc chương HTML5 cơ bản", xong: true },
     { id: 2, ten: "Làm bài tập CSS Grid", xong: false },
     { id: 3, ten: "Quay video OBS nộp bài", xong: false }
   ];
-  var idTiepTheo = 4;
+  let idTiepTheo = 4;
 
-  function demChuaXong() {
-    return congViec.filter(function (viec) {
-      return !viec.xong;
-    }).length;
-  }
+  const demChuaXong = () => congViec.filter((viec) => !viec.xong).length;
 
   function capNhatThongKe() {
-    thongKe.textContent = "Còn " + demChuaXong() + " việc chưa hoàn thành";
+    thongKe.textContent = `Còn ${demChuaXong()} việc chưa hoàn thành`;
+  }
+
+  function taoNut(className, textContent, ariaLabel) {
+    const nut = document.createElement("button");
+    nut.type = "button";
+    nut.className = className;
+    if (textContent !== null) {
+      nut.textContent = textContent;
+    }
+    if (ariaLabel) {
+      nut.setAttribute("aria-label", ariaLabel);
+    }
+    return nut;
   }
 
   function taoDong(viec) {
-    var li = document.createElement("li");
+    const li = document.createElement("li");
     li.dataset.id = String(viec.id);
     if (viec.xong) {
       li.className = "done";
     }
 
-    var oKiem = document.createElement("button");
-    oKiem.type = "button";
-    oKiem.className = "o-kiem";
+    const oKiem = taoNut("o-kiem", null, (viec.xong ? "Bỏ đánh dấu hoàn thành: " : "Đánh dấu hoàn thành: ") + viec.ten);
     oKiem.setAttribute("aria-pressed", viec.xong ? "true" : "false");
-    oKiem.setAttribute("aria-label", (viec.xong ? "Bỏ đánh dấu hoàn thành: " : "Đánh dấu hoàn thành: ") + viec.ten);
 
-    var tick = document.createElement("span");
+    const tick = document.createElement("span");
     tick.className = "dau-tick";
     tick.setAttribute("aria-hidden", "true");
     oKiem.appendChild(tick);
 
-    var tenViec = document.createElement("span");
+    const tenViec = document.createElement("span");
     tenViec.className = "ten-viec";
     tenViec.textContent = viec.ten;
     tenViec.title = "Nhấp đúp để sửa";
 
-    var nutXoa = document.createElement("button");
-    nutXoa.type = "button";
-    nutXoa.className = "nut-xoa";
-    nutXoa.textContent = "Xoá";
-    nutXoa.setAttribute("aria-label", "Xoá: " + viec.ten);
+    const nutXoa = taoNut("nut-xoa", "Xoá", "Xoá: " + viec.ten);
 
-    li.appendChild(oKiem);
-    li.appendChild(tenViec);
-    li.appendChild(nutXoa);
+    li.append(oKiem, tenViec, nutXoa);
     return li;
   }
 
   function veDanhSach() {
-    danhSach.innerHTML = "";
-    if (congViec.length === 0) {
-      var trong = document.createElement("li");
-      trong.className = "trong";
-      trong.textContent = "Danh sách trống — hãy thêm việc mới!";
-      danhSach.appendChild(trong);
-    } else {
-      congViec.forEach(function (viec) {
-        danhSach.appendChild(taoDong(viec));
-      });
-    }
+    const dong = congViec.length === 0
+      ? [Object.assign(document.createElement("li"), { className: "trong", textContent: "Danh sách trống — hãy thêm việc mới!" })]
+      : congViec.map(taoDong);
+    danhSach.replaceChildren(...dong);
     capNhatThongKe();
   }
 
-  function timViec(id) {
-    var ketQua = null;
-    congViec.forEach(function (viec) {
-      if (viec.id === id) {
-        ketQua = viec;
-      }
-    });
-    return ketQua;
-  }
+  const timViec = (id) => congViec.find((viec) => viec.id === id) || null;
 
   function themViec(ten) {
-    congViec.push({ id: idTiepTheo, ten: ten, xong: false });
+    congViec.push({ id: idTiepTheo, ten, xong: false });
     idTiepTheo++;
     veDanhSach();
   }
 
   function batTatHoanThanh(id) {
-    var viec = timViec(id);
+    const viec = timViec(id);
     if (!viec) {
       return;
     }
@@ -100,42 +85,37 @@
   }
 
   function xoaViec(id) {
-    congViec = congViec.filter(function (viec) {
-      return viec.id !== id;
-    });
+    congViec = congViec.filter((viec) => viec.id !== id);
     veDanhSach();
   }
 
   function suaViec(li, tenViec) {
-    var id = Number(li.dataset.id);
-    var viec = timViec(id);
+    const viec = timViec(Number(li.dataset.id));
     if (!viec) {
       return;
     }
-    var oSua = document.createElement("input");
+    const oSua = document.createElement("input");
     oSua.type = "text";
     oSua.value = viec.ten;
     oSua.maxLength = 120;
     oSua.setAttribute("aria-label", "Sửa tên công việc");
 
-    var khungSua = document.createElement("span");
+    const khungSua = document.createElement("span");
     khungSua.className = "ten-viec nhap-viec";
     khungSua.appendChild(oSua);
     li.replaceChild(khungSua, tenViec);
     oSua.focus();
     oSua.select();
 
-    function ketThucSua(luu) {
-      if (luu) {
-        var moi = oSua.value.trim();
-        if (moi) {
-          viec.ten = moi;
-        }
+    const ketThucSua = (luu) => {
+      const moi = oSua.value.trim();
+      if (luu && moi) {
+        viec.ten = moi;
       }
       veDanhSach();
-    }
+    };
 
-    oSua.addEventListener("keydown", function (ev) {
+    oSua.addEventListener("keydown", (ev) => {
       if (ev.key === "Enter") {
         ev.preventDefault();
         ketThucSua(true);
@@ -143,15 +123,13 @@
         ketThucSua(false);
       }
     });
-    oSua.addEventListener("blur", function () {
-      ketThucSua(true);
-    });
+    oSua.addEventListener("blur", () => ketThucSua(true));
   }
 
   /* ===== Sự kiện ===== */
-  formThem.addEventListener("submit", function (ev) {
+  formThem.addEventListener("submit", (ev) => {
     ev.preventDefault();
-    var ten = oNhapViec.value.trim().replace(/\s+/g, " ");
+    const ten = oNhapViec.value.trim().replace(/\s+/g, " ");
     if (!ten) {
       formThem.classList.add("loi");
       oNhapViec.focus();
@@ -163,32 +141,37 @@
     oNhapViec.focus();
   });
 
-  oNhapViec.addEventListener("input", function () {
+  oNhapViec.addEventListener("input", () => {
     if (oNhapViec.value.trim()) {
       formThem.classList.remove("loi");
     }
   });
 
-  danhSach.addEventListener("click", function (ev) {
-    var nutXoa = ev.target.closest("button.nut-xoa");
+  const layTenViec = (target) => {
+    const tenViec = target.closest(".ten-viec");
+    return tenViec && !tenViec.classList.contains("nhap-viec") ? tenViec : null;
+  };
+
+  danhSach.addEventListener("click", (ev) => {
+    const nutXoa = ev.target.closest("button.nut-xoa");
     if (nutXoa) {
       xoaViec(Number(nutXoa.closest("li").dataset.id));
       return;
     }
-    var oKiem = ev.target.closest("button.o-kiem");
+    const oKiem = ev.target.closest("button.o-kiem");
     if (oKiem) {
       batTatHoanThanh(Number(oKiem.closest("li").dataset.id));
       return;
     }
-    var tenViec = ev.target.closest(".ten-viec");
-    if (tenViec && !tenViec.classList.contains("nhap-viec")) {
+    const tenViec = layTenViec(ev.target);
+    if (tenViec) {
       batTatHoanThanh(Number(tenViec.closest("li").dataset.id));
     }
   });
 
-  danhSach.addEventListener("dblclick", function (ev) {
-    var tenViec = ev.target.closest(".ten-viec");
-    if (tenViec && !tenViec.classList.contains("nhap-viec")) {
+  danhSach.addEventListener("dblclick", (ev) => {
+    const tenViec = layTenViec(ev.target);
+    if (tenViec) {
       suaViec(tenViec.closest("li"), tenViec);
     }
   });

@@ -52,6 +52,18 @@ body {
   border-bottom: 1px solid #d7e3d8;
 }
 
+/* ===== Chân trang ===== */
+.chan-trang {
+  padding: 14px 24px 22px;
+  text-align: center;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.chan-trang p {
+  margin: 0;
+}
+
 /* ===== Lưới 3 cột x 2 hàng ===== */
 .luoi-ky-quan {
   display: grid;
@@ -143,5 +155,9 @@ body {
   .dan-nhap {
     border-bottom-color: #2f3a32;
     color: #9be39e;
+  }
+
+  .chan-trang {
+    color: #9ca3af;
   }
 }
