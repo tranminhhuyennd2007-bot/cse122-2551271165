@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Trần Minh Huyền - 2551271165">
+  <meta name="description" content="Biểu mẫu Đăng ký tài khoản có kiểm tra dữ liệu phía trình duyệt bằng JavaScript: viền xanh hợp lệ, viền đỏ báo lỗi dưới từng ô.">
+  <title>Kiểm tra dữ liệu biểu mẫu — Đăng ký tài khoản</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="khung-bai">
+    <form class="the-dk" id="form-dk" novalidate>
+      <h1 class="tieu-de">Đăng ký tài khoản</h1>
+      <p class="phu-de">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+
+      <div class="truong">
+        <label for="ho-ten">Họ và tên</label>
+        <input type="text" id="ho-ten" name="hoTen" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An">
+        <div class="tb" id="tb-ho-ten" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="truong">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="Ví dụ: an.nv@tlu.edu.vn">
+        <div class="tb" id="tb-email" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="truong">
+        <label for="mat-khau">Mật khẩu</label>
+        <input type="password" id="mat-khau" name="matKhau" autocomplete="new-password" placeholder="Ít nhất 6 ký tự">
+        <div class="tb" id="tb-mat-khau" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="truong">
+        <label for="xac-nhan">Xác nhận mật khẩu</label>
+        <input type="password" id="xac-nhan" name="xacNhan" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
+        <div class="tb" id="tb-xac-nhan" role="status" aria-live="polite"></div>
+      </div>
+
+      <button type="submit" class="nut-dk">Đăng ký</button>
+    </form>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
