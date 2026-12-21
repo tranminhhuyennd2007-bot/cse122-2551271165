@@ -1,0 +1,4 @@
+/* Bài 29 — Bảng dữ liệu sinh viên & Phân trang (Bootstrap 6) */
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-striped-bg-factor: 8%;
+}
