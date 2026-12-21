@@ -23,7 +23,7 @@ body {
   align-items: center;
   justify-content: center;
   font-family: "Segoe UI", Arial, sans-serif;
-  background: #e9edf1 url("../images/Nen.gif") repeat;
+  background: #e9edf1 url("../images/background.gif") repeat;
   background-size: auto;
   color: var(--text);
 }

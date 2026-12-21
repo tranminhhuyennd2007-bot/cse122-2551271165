@@ -4,7 +4,7 @@
 
 Trang hiển thị **đồng hồ điện tử LED 7 thanh** theo định dạng `hh:mm:ss` cập nhật mỗi giây từ giờ hệ thống:
 
-- Khung đồng hồ nền đen `#000000`, gồm 6 chữ số dựng từ ảnh `00.gif` … `09.gif` và 2 dấu hai chấm `haicham.gif` nhấp nháy theo giây.
+- Khung đồng hồ nền đen `#000000`, gồm 6 chữ số dựng từ ảnh `00.gif` … `09.gif` và 2 dấu hai chấm `colon.gif` nhấp nháy theo giây.
 - Tách chữ số hàng chục bằng `Math.floor(n / 10)` và hàng đơn vị bằng `n % 10` để ánh xạ sang ảnh GIF tương ứng.
 - Lời chào bên dưới đổi theo giờ: “Chào buổi sáng” / “Chào buổi chiều” / “Chào buổi tối”.
 
@@ -21,7 +21,7 @@ ex13/
 │   └── script.js       # Cập nhật đồng hồ bằng setInterval(capNhat, 1000)
 ├── images/
 │   ├── 00.gif … 09.gif # 10 ảnh chữ số LED 7 thanh (144 × 264 px)
-│   └── haicham.gif     # Ảnh dấu hai chấm (56 × 264 px)
+│   └── colon.gif       # Ảnh dấu hai chấm (56 × 264 px)
 └── docs/
     └── demo.jpg        # Ảnh minh họa giao diện
 ```

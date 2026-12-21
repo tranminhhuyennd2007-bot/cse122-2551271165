@@ -21,7 +21,7 @@ ex12/
 ├── js/
 │   └── script.js       # Xử lý Date, Intl.DateTimeFormat và sự kiện submit
 ├── images/
-│   └── Nen.gif         # Ảnh nền lặp của trang
+│   └── background.gif  # Ảnh nền lặp của trang
 └── docs/
     └── demo.jpg        # Ảnh minh họa giao diện
 ```
