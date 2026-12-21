@@ -1,0 +1,10 @@
+/* Bài 26 — Form đăng ký CLB Lập trình Web (Bootstrap 6) */
+
+.club-card {
+  max-width: 720px;
+}
+
+/* hộp kết quả được JS bỏ lớp d-none -> cần display: flex (plugin Alert của Bootstrap 6 gán flex cho .alert.show) */
+#ketQua:not(.d-none) {
+  display: flex;
+}
