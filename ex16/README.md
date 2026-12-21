@@ -12,7 +12,7 @@
   - Nhấp đúp vào tên việc: sửa nội dung (Enter để lưu, Esc để huỷ).
 - **Chân danh sách** `.chan-trang`: tự cập nhật “Còn X việc chưa hoàn thành” sau mỗi thao tác thêm, xoá hoặc đánh dấu.
 
-![Giao diện Bài 16](docs/demo.jpg)
+<img src="docs/demo.jpg" alt="Giao diện Bài 16" width="640" height="427">
 
 ## Cấu trúc thư mục
 
@@ -48,4 +48,4 @@ Không cần cài đặt thêm: đây là trang tĩnh (HTML, CSS, JavaScript thu
 
 ## Tác giả
 
-Trần Minh Huyền - 2551271165
+Trần Minh Huyền - 2551271165 - [GitHub](https://github.com/tranminhhuyennd2007-bot)

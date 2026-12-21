@@ -8,6 +8,7 @@
   const TOAN_TU = ["+", "−", "×", "÷", "%"];
   let bieuThuc = "";
   let vuaTinhXong = false;
+  let dangLoi = false;
 
   const laToanTu = (kyTu) => TOAN_TU.includes(kyTu);
   const laChuSo = (kyTu) => kyTu >= "0" && kyTu <= "9";
@@ -51,7 +52,7 @@
   function themToanTu(op) {
     // Sau khi bấm "=", toán tử mới sẽ tính tiếp trên kết quả vừa có
     if (vuaTinhXong) {
-      if (bieuThuc === "" || bieuThuc.includes("e") || bieuThuc.includes("Không")) {
+      if (bieuThuc === "" || dangLoi) {
         return;
       }
       vuaTinhXong = false;
@@ -104,6 +105,7 @@
   function xoaHet() {
     bieuThuc = "";
     vuaTinhXong = false;
+    dangLoi = false;
     oPhepTinh.textContent = "";
     oKetQua.classList.remove("loi");
     oKetQua.textContent = "0";
@@ -222,6 +224,7 @@
   }
 
   function hienThiTrongLucNhap() {
+    dangLoi = false;
     oKetQua.classList.remove("loi");
     oPhepTinh.textContent = "";
     if (vuaTinhXong) {
@@ -260,6 +263,7 @@
     }
     try {
       const ketQua = tinhBieuThuc(dayDu);
+      dangLoi = false;
       oPhepTinh.textContent = coKhoangTrang(dayDu) + " =";
       oKetQua.classList.remove("loi");
       oKetQua.textContent = dinhDangSo(ketQua);
@@ -271,6 +275,7 @@
       oKetQua.classList.add("loi");
       oKetQua.textContent = loi.message;
       bieuThuc = "";
+      dangLoi = true;
       vuaTinhXong = true;
     }
   }

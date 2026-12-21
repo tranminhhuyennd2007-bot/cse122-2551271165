@@ -39,10 +39,24 @@ Không cần cài đặt thêm: đây là trang tĩnh (HTML, CSS, JavaScript thu
 2. Bấm các phím trên bàn phím ảo hoặc gõ trực tiếp từ bàn phím máy tính.
 3. Thử các biểu thức: `12 + 8 × 3 =` → `36`; `(2 + 3) × 4 =` → `20`; `1 ÷ 0 =` → báo lỗi chia cho 0.
 
+| Biểu thức / Dữ liệu thử | Kết quả mong đợi |
+| --- | --- |
+| `12 + 8 × 3 =` | `36` (nhân trước cộng sau) |
+| `(2 + 3) × 4 =` | `20` |
+| `10 % 3 =` | `1` |
+| `2 × (3 + 4` rồi bấm `=` | Tự đóng ngoặc: `14` |
+| `0.1 + 0.2 =` | `0.3` (không bị lỗi số thực) |
+| `1 ÷ 0 =` | `Không chia được cho 0` |
+| Bấm `+` hay `−` sau kết quả `36` | Nối tiếp phép tính `36 + …` |
+| Gõ `7 − 2` rồi `Enter` | `5` |
+| Bấm `C` hoặc `Esc` | Xoá hết, màn hình về `0` |
+
+> Lưu ý: Ngoài bàn phím số, máy tính còn có phím `(`, `)`, `%` nên 20 nút xếp vào lưới 4 cột thành 5 hàng đầy đủ — hàng cuối gồm `0` (2 cột), `.`, `=`, `%`.
+
 ## Công nghệ
 
 - HTML5 (`main`, `section`, `button`, `aria-label`, `data-value`)
-- CSS3: biến `:root`, CSS Grid, `:hover`/`:active`/`:focus-visible`, `@media`
+- CSS3: biến `:root`, CSS Grid, `:hover`/`:active`/`:focus-visible`, `@media`, `prefers-color-scheme`
 - JavaScript (ES6+): const/let, arrow function, template literal, `replaceChildren`, `?.`
   - Quản lý trạng thái biểu thức, chống nhập sai dấu chấm/toán tử liên tiếp, tự đóng ngoặc thiếu
   - Bộ phân tích biểu thức (tokenizer + đệ quy) thay cho `eval()`
@@ -50,4 +64,4 @@ Không cần cài đặt thêm: đây là trang tĩnh (HTML, CSS, JavaScript thu
 
 ## Tác giả
 
-Trần Minh Huyền - 2551271165
+Trần Minh Huyền - 2551271165 - [GitHub](https://github.com/tranminhhuyennd2007-bot)

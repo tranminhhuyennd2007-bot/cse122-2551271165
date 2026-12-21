@@ -146,6 +146,12 @@ body {
 /* ===== Giao diện tối ===== */
 @media (prefers-color-scheme: dark) {
   :root {
+    --shell: #0b1120;
+    --screen: #052e16;
+    --num-key: #1e293b;
+    --num-key-hover: #334155;
+    --op-key: #2563eb;
+    --op-key-hover: #3b82f6;
     --page: #0b1120;
   }
 }

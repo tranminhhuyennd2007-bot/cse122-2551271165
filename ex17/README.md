@@ -17,7 +17,7 @@ Biểu mẫu **Đăng ký tài khoản** kiểm tra dữ liệu phía trình duy
 - Sửa mật khẩu sẽ tự kiểm tra lại ô xác nhận để đảm bảo luôn khớp.
 - Khung biểu mẫu `<form class="the-dk">` rộng 560px, viền `#fed7aa`, bo góc 12px, nền `#FFFFFF` đặt trên nền trang kem `#fff7ed`.
 
-![Giao diện Bài 17](docs/demo.jpg)
+<img src="docs/demo.jpg" alt="Giao diện Bài 17" width="640" height="651">
 
 ## Cấu trúc thư mục
 
@@ -42,6 +42,19 @@ Không cần cài đặt thêm: đây là trang tĩnh (HTML, CSS, JavaScript thu
 2. Thử nhập: Họ tên `Nguyễn Văn An`, Email `an.nv@`, Mật khẩu `123`, Xác nhận `123456` rồi bấm **Đăng ký** để xem thông báo lỗi/hợp lệ dưới từng ô.
 3. Gõ sửa trực tiếp vào từng ô để thấy trạng thái cập nhật ngay; khi cả 4 ô hợp lệ bấm **Đăng ký** sẽ hiện thông báo thành công.
 
+| Biểu thức / Dữ liệu thử | Kết quả mong đợi |
+| --- | --- |
+| Họ tên để trống | ✗ Họ và tên không được để trống |
+| Họ tên `A` | ✗ Họ và tên phải có ít nhất 2 ký tự |
+| Email `an.nv` | ✗ Email không hợp lệ (thiếu ký tự @) |
+| Email `an.nv@` | ✗ Email không hợp lệ (thiếu tên miền) |
+| Email `a@@b.vn` | ✗ Email không hợp lệ (có nhiều ký tự @) |
+| Email `an.nv@tlu` | ✗ Email không hợp lệ (tên miền chưa đúng định dạng) |
+| Email `an.nv@tlu.edu.vn` | ✓ Hợp lệ |
+| Mật khẩu `12345` | ✗ Mật khẩu phải có ít nhất 6 ký tự |
+| Xác nhận `123456` khi mật khẩu `654321` | ✗ Xác nhận mật khẩu không khớp với mật khẩu |
+| Cả 4 ô hợp lệ rồi bấm Đăng ký | ✓ Đăng ký thành công! Dữ liệu hợp lệ đã được gửi. |
+
 ## Công nghệ
 
 - HTML5 (`form`, `label`, `input`, `novalidate`, `aria-live`, `aria-invalid`)
@@ -53,4 +66,4 @@ Không cần cài đặt thêm: đây là trang tĩnh (HTML, CSS, JavaScript thu
 
 ## Tác giả
 
-Trần Minh Huyền - 2551271165
+Trần Minh Huyền - 2551271165 - [GitHub](https://github.com/tranminhhuyennd2007-bot)

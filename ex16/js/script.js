@@ -107,7 +107,12 @@
     oSua.focus();
     oSua.select();
 
+    let daXong = false;
     const ketThucSua = (luu) => {
+      if (daXong) {
+        return;
+      }
+      daXong = true;
       const moi = oSua.value.trim();
       if (luu && moi) {
         viec.ten = moi;
@@ -152,30 +157,36 @@
     return tenViec && !tenViec.classList.contains("nhap-viec") ? tenViec : null;
   };
 
+  let henClick = null;
+
   danhSach.addEventListener("click", (ev) => {
-    const nutXoa = ev.target.closest("button.nut-xoa");
-    if (nutXoa) {
-      xoaViec(Number(nutXoa.closest("li").dataset.id));
+    const li = ev.target.closest("li");
+    if (!li || li.classList.contains("trong")) {
       return;
     }
-    const oKiem = ev.target.closest("button.o-kiem");
-    if (oKiem) {
-      batTatHoanThanh(Number(oKiem.closest("li").dataset.id));
+    if (ev.target.closest("button.nut-xoa")) {
+      xoaViec(Number(li.dataset.id));
       return;
     }
-    const tenViec = layTenViec(ev.target);
-    if (tenViec) {
-      batTatHoanThanh(Number(tenViec.closest("li").dataset.id));
-    }
+    /* Hoãn phản hồi click một chút để nhấp đúp không bị đổi trạng thái hai lần */
+    const hen = { li };
+    henClick = hen;
+    window.setTimeout(() => {
+      if (henClick === hen) {
+        henClick = null;
+        batTatHoanThanh(Number(li.dataset.id));
+      }
+    }, 260);
   });
 
   danhSach.addEventListener("dblclick", (ev) => {
     const tenViec = layTenViec(ev.target);
-    if (tenViec) {
-      suaViec(tenViec.closest("li"), tenViec);
+    if (!tenViec) {
+      return;
     }
+    henClick = null;
+    suaViec(tenViec.closest("li"), tenViec);
   });
 
   veDanhSach();
-  oNhapViec.value = "Hoàn thành bài tập Lập trình Web";
 })();

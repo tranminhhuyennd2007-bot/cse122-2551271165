@@ -294,6 +294,8 @@ li.done .ten-viec {
     --card: #1e1b2e;
     --text: #f3f4f6;
     --line: #3b2f63;
+    --muted: #a5a3c7;
+    --input-border: #4c4470;
   }
 
   .thanh-nhap input {
@@ -303,5 +305,13 @@ li.done .ten-viec {
 
   .o-kiem {
     background: #27233d;
+  }
+
+  .nut-xoa {
+    background: #4a1f24;
+  }
+
+  .nut-xoa:hover {
+    background: #61282f;
   }
 }
