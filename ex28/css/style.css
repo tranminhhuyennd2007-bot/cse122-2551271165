@@ -1,0 +1,9 @@
+/* Bài 28 — Trình chiếu ảnh Carousel & Tabs (Bootstrap 6) */
+.container {
+  max-width: 900px;
+}
+
+#trinh .carousel-item img {
+  height: 360px;
+  object-fit: cover;
+}
